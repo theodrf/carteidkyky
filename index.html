@@ -4,98 +4,233 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="France Identité. Carte nationale d'identité numérique.">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Maquette interactive d’une carte d’identité numérique sans valeur officielle.">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
-  <title>France Identité</title>
+  <title>Identité numérique</title>
   <link rel="icon" type="image/svg+xml" href="./icon.svg">
   <link rel="apple-touch-icon" href="./icon-192.png">
-  <link rel="manifest" href="manifest.webmanifest">
-  <link rel="stylesheet" href="styles.css">
-  <script src="app.js" defer></script>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./app.js" defer></script>
 </head>
 <body>
-<svg class="svg-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<svg class="svg-definitions" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
   <defs>
-    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7"/></symbol>
+    <!-- Commandes -->
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" stroke-width="2.4"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10" stroke="none" fill="currentColor"/>
+      <path d="M12 11v6m0-10v.15" stroke="#fff" stroke-width="2.2"/>
+    </symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="square" stroke-width="2.3"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><path d="M12 5v.1M12 12v.1M12 19v.1" stroke-width="4"/></symbol>
+    <symbol id="i-portrait" viewBox="0 0 24 24">
+      <path d="M4 2h16v20H4z" stroke-linejoin="miter"/>
+      <path fill="currentColor" fill-rule="evenodd" stroke="none" d="M6.5 4.5h11v15h-11ZM12 7a2.8 2.8 0 1 0 .01 5.6A2.8 2.8 0 0 0 12 7Zm-4.3 10.5c0-5.3 8.6-5.3 8.6 0Z"/>
+    </symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24">
+      <path fill="currentColor" stroke="none" fill-rule="evenodd" d="M2 2h9v9H2zm3.5 3.5v2h2v-2zM13 2h9v9h-9zm3.5 3.5v2h2v-2zM2 13h9v9H2zm3.5 3.5v2h2v-2zM13 13h4v2h-2v2h-2zm6 0h3v4h-3zm-3 3h2v3h-2zm3 3h3v3h-3zm-6 0h2v3h-2Z"/>
+    </symbol>
     <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
-    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v.1"/></symbol>
-    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
-    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M7.5 12h.01M12 12h.01M16.5 12h.01" stroke-width="2.7"/></symbol>
     <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
-    <symbol id="i-flip" viewBox="0 0 24 24"><path d="M13 4h6a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-6M11 7l3 3-3 3M14 10H7a5 5 0 0 0 0 10h2"/><path d="M9 4H6a2 2 0 0 0-2 2v2"/></symbol>
-    <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="6" height="6" rx=".5"/><rect x="15" y="3" width="6" height="6" rx=".5"/><rect x="3" y="15" width="6" height="6" rx=".5"/><path d="M15 15h3v3h3v3h-6v-3M21 12v1M12 4v3M3 12h4m5-2v5m0 5v1"/></symbol>
     <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6M8 13h8m-8 4h6"/></symbol>
-    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4"/></symbol>
     <symbol id="i-shield" viewBox="0 0 24 24"><path d="m12 2 8 4v6c0 5-8 10-8 10S4 17 4 12V6Z"/><path d="m9 12 2 2 4-4"/></symbol>
     <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-2a8 8 0 0 1 16 0v2"/></symbol>
     <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></symbol>
-    <symbol id="i-settings" viewBox="0 0 24 24"><path d="m10 3-.6 2.1-2 .9-2-.6L3.5 8l1.5 1.5-.2 2.2L3 13l1 3 2.1.1 1.6 1.5.3 2.2 3.1.7 1.2-1.8 2.2-.2 1.6 1.4 2.7-1.7-.5-2.1.8-2 2.1-.6V10l-2-.7-.9-2 .5-2.1L18.1 3l-2 1-2.2-.1L12.8 2Z"/><circle cx="12" cy="11" r="3"/></symbol>
-    <symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M7 12h10"/></symbol>
-    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
-    <symbol id="i-car" viewBox="0 0 24 24"><path d="m5 7 2-4h10l2 4 2 3v8H3v-8Zm-2 4h18M5 18v3m14-3v3M6 14h2m8 0h2"/></symbol>
-    <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><circle cx="8" cy="10" r="2"/><path d="M5 16a3 3 0 0 1 6 0m3-6h5m-5 5h5"/></symbol>
-    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
-    <symbol id="i-arrow-up-down" viewBox="0 0 24 24"><path d="M8 3v18m-4-4 4 4 4-4m4 4V3m-4 4 4-4 4 4"/></symbol>
-    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 8a8 8 0 0 0-14-3L3 8m0-5v5h5m-4 8a8 8 0 0 0 14 3l3-3m0 5v-5h-5"/></symbol>
-    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
-    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 0 1 6 0c0 2-3 2-3 5m0 3h.01"/></symbol>
     <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 10 9-8 9 8v11H3Zm6 11v-8h6v8"/></symbol>
+
+    <!-- Motifs décoratifs partagés par les trois formats de la maquette. -->
+    <linearGradient id="paper" x1="0" x2="1" y1="0" y2="1">
+      <stop stop-color="#cee8ed"/><stop offset=".27" stop-color="#ecf1f8"/>
+      <stop offset=".52" stop-color="#fbf1f2"/><stop offset=".8" stop-color="#d8eeee"/>
+      <stop offset="1" stop-color="#c5e0e9"/>
+    </linearGradient>
+    <linearGradient id="edge" x1=".2" y1="0" x2=".8" y2="1">
+      <stop stop-color="#a9cdd5"/><stop offset=".38" stop-color="#d7e2ee"/>
+      <stop offset=".62" stop-color="#e4d7e4"/><stop offset="1" stop-color="#abcfd5"/>
+    </linearGradient>
+    <pattern id="weave" width="12" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(19) scale(.71)">
+      <path d="M1 0q6 3.5 0 7t0 7M7 0q-6 3.5 0 7t0 7M13 0q-6 3.5 0 7t0 7" fill="none" stroke="#fff" stroke-width="1.1"/>
+      <path d="M6 0Q0 3 6 6M2 8q5 3 0 6M11 1l-1 2m-1 8 2 1" stroke="#6fa7b4" stroke-width=".75" opacity=".39" fill="none"/>
+    </pattern>
+    <pattern id="hatch" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(55)">
+      <path d="M0 0V3.2" stroke="#708da9" stroke-width="1.65"/>
+    </pattern>
+    <g id="branch" fill="url(#hatch)" stroke="#849bb8" stroke-width="1.2">
+      <path d="M167 286Q15 227 57 62" fill="none" stroke-width="4"/>
+      <path d="M54 82Q25 37 75 4Q81 42 54 82ZM50 123Q9 109 1 54Q46 73 50 123ZM52 137Q43 95 113 58Q104 112 52 137Z"/>
+      <path d="M69 188Q6 171 2 122Q44 137 69 188ZM68 182Q52 143 114 106Q113 149 68 182Z"/>
+      <path d="M108 243Q41 242 16 195Q74 195 108 243ZM100 234Q62 199 122 163Q132 202 100 234Z"/>
+      <path d="M160 280Q122 313 65 270Q103 250 160 280ZM144 267Q107 244 140 201Q162 224 144 267Z"/>
+    </g>
+    <g id="leaves" opacity=".155">
+      <use href="#branch"/>
+      <use href="#branch" transform="translate(360 0) scale(-1 1)"/>
+      <path d="m180 38 16 55 56 18-56 17-16 57-16-57-56-17 56-18Z" fill="url(#hatch)"/>
+      <path d="M180 190q-32 37 0 76 32-39 0-76" fill="url(#hatch)"/>
+    </g>
+    <g id="vertical-paper">
+      <rect width="360" height="640" rx="10" fill="url(#edge)"/>
+      <rect x="11" y="9" width="338" height="622" rx="9" fill="url(#paper)" stroke="#fff" stroke-opacity=".68" stroke-width="1.5"/>
+      <rect width="360" height="640" rx="10" fill="url(#weave)" opacity=".53"/>
+      <rect x=".6" y=".6" width="358.8" height="638.8" rx="10" fill="none" stroke="#829eb0" stroke-opacity=".35"/>
+    </g>
+
+    <!-- En-tête tricolore illustré et mention de démonstration. -->
+    <g id="tricolor">
+      <path fill="#fff" d="M0 0h51v35H0z"/>
+      <path fill="#212b82" d="M0 0h22C10 9 23 19 10 26L0 30Zm0 32c9-2 12-4 18-9-2 5-6 9-13 12H0Z"/>
+      <path fill="#ef354e" d="M51 0H32c3 2 5 5 5 9l4 5q1 2-2 2l-1 6q0 2-5 2l-4-1q-3 8 4 12h18Z"/>
+      <path d="M0 16c6-3 9 4 15 0-5 7-11-1-15 3zm0 6c4-3 8 2 13-1-4 5-8 1-13 4z" fill="#fff"/>
+    </g>
+    <g id="doc-title">
+      <use href="#tricolor"/>
+      <use href="#doc-label"/>
+    </g>
+    <g id="doc-label">
+      <text x="61" y="16.5" font-size="17" font-weight="700" letter-spacing="1.78" fill="#202c70">RÉPUBLIQUE FRANÇAISE</text>
+      <text x="62" y="32.5" font-size="9.5" letter-spacing="8.22" fill="#253454">IDENTITÉ NUMÉRIQUE</text>
+    </g>
+    <clipPath id="portrait-crop"><rect x="79" y="90" width="202" height="271" rx="8"/></clipPath>
+    <g id="name-fields">
+      <text font-size="11.5" fill="#495362">NOM<tspan font-style="italic" lang="en">&#160;/ Surname</tspan></text>
+      <text y="34" font-size="27" letter-spacing=".8" data-field="surname"></text>
+      <text y="58" font-size="11.5" fill="#495362">Prénoms<tspan font-style="italic" lang="en">&#160;/ Given names</tspan></text>
+      <text y="93" font-size="27" letter-spacing=".25" data-field="givenNames"></text>
+    </g>
+
+    <!-- La petite carte est commune à la page des données et à l’accueil. -->
+    <g id="horizontal-card">
+      <rect width="360" height="226" rx="10" fill="url(#edge)"/>
+      <rect x="12" y="8" width="336" height="210" rx="7" fill="url(#paper)" stroke="#fff" stroke-opacity=".7"/>
+      <rect width="360" height="226" rx="10" fill="url(#weave)" opacity=".42"/>
+      <use href="#leaves" transform="translate(137 33) scale(.6)"/>
+      <use href="#tricolor" transform="translate(24 16) scale(.74)"/>
+      <use href="#doc-label" transform="translate(50 14) scale(.87)"/>
+      <image href="./avatar.jpeg" x="24" y="53" width="121" height="155" preserveAspectRatio="xMidYMid slice"/>
+      <g transform="translate(155 60)">
+        <use href="#name-fields" transform="scale(.405)"/>
+        <g font-size="4.65" fill="#424e65">
+          <text y="51">SEXE / <tspan font-style="italic">Sex</tspan></text>
+          <text x="36" y="51">NATIONALITÉ / <tspan font-style="italic">Nationality</tspan></text>
+          <text x="109" y="51">DATE DE NAISS. / <tspan font-style="italic">Date of birth</tspan></text>
+          <text y="75">LIEU DE NAISSANCE / <tspan font-style="italic">Place of birth</tspan></text>
+          <text x="109" y="122">DATE D’EXPIR. / <tspan font-style="italic">Expiry date</tspan></text>
+        </g>
+        <g font-size="10.6">
+          <text y="63" data-field="sex"></text>
+          <text x="36" y="63" data-field="nationality"></text>
+          <text x="109" y="63" data-field="birthDate"></text>
+          <text y="87" data-field="birthplace"></text>
+          <text x="109" y="134" data-field="expiryDate"></text>
+        </g>
+      </g>
+    </g>
   </defs>
 </svg>
-
-<main class="app-shell" aria-label="France Identité">
+<main class="app-shell" aria-label="Identité numérique">
   <section id="card-view" class="card-view" aria-label="Présentation de la carte">
-    <header class="presentation-header">
-      <button type="button" class="back-button" data-action="home"><svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg><span>Retour</span></button>
-      <button type="button" class="icon-button" data-action="more" aria-label="Plus d’options"><svg class="icon" aria-hidden="true"><use href="#i-more"/></svg></button>
+    <header class="topbar">
+      <button type="button" class="icon-button" data-action="home" aria-label="Retour à l’accueil">
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+      </button>
+      <button type="button" class="icon-button" data-action="more" aria-label="Plus d’options" aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true"><use href="#i-more"/></svg>
+      </button>
     </header>
-    <h1 class="sr-only">Carte d'identité de Kylian Pons</h1>
-
-    <div id="card-stage" class="card-stage" tabindex="0" role="group" aria-label="Carte d'identité. Utilisez les flèches gauche et droite pour changer de face.">
+    <h1 class="sr-only" tabindex="-1">Carte d’identité</h1>
+    <p class="sr-only" id="gesture-help">Balayez la carte ou utilisez les flèches gauche et droite pour changer de face.</p>
+    <div id="card-stage" class="card-stage" tabindex="0" role="group" aria-label="Carte" aria-describedby="gesture-help">
       <div id="card-flipper" class="card-flipper">
-        <article id="front-face" class="identity-face front-face" aria-label="Recto de la carte">
-          <div class="document-header">
-            <div class="document-emblem" aria-hidden="true"><svg class="icon"><use href="#i-user"/></svg></div>
-            <div><strong>CARTE NATIONALE D'IDENTITÉ</strong><span>RÉPUBLIQUE FRANÇAISE</span></div>
-          </div>
-          <div class="portrait-frame"><img src="./avatar.jpeg" width="200" height="224" alt="Portrait"></div>
-          <dl class="identity-fields">
-            <div><dt><span class="field-label">Nom </span><span>/ Surname</span></dt><dd class="surname">PONS</dd></div>
-            <div><dt><span class="field-label">Prénoms </span><span>/ Given names</span></dt><dd>Kylian</dd></div>
-            <div><dt><span class="field-label">Nom d’usage </span><span>/ Alternate name</span></dt><dd>—</dd></div>
-          </dl>
+        <article id="front-face" class="identity-face" aria-label="Recto">
+          <svg class="document" viewBox="0 0 360 640" role="img" aria-labelledby="front-title">
+            <title id="front-title" data-field="cardTitle">Carte d’identité</title>
+            <use href="#vertical-paper"/>
+            <use href="#leaves" transform="translate(0 279)"/>
+            <use href="#doc-title" x="31" y="32"/>
+            <rect x="76" y="87" width="208" height="277" rx="11" fill="#fff" opacity=".8"/>
+            <image href="./avatar.jpeg" x="79" y="90" width="202" height="271" preserveAspectRatio="xMidYMid slice" clip-path="url(#portrait-crop)"/>
+            <use href="#name-fields" x="33" y="399"/>
+            <use href="#demo-notice" y="590"/>
+          </svg>
         </article>
-
-        <article id="back-face" class="identity-face back-face" aria-label="Verso de la carte" aria-hidden="true" inert>
-          <div class="document-header">
-            <div class="document-emblem" aria-hidden="true"><svg class="icon"><use href="#i-card"/></svg></div>
-            <div><strong>CARTE NATIONALE D'IDENTITÉ</strong><span>RÉPUBLIQUE FRANÇAISE</span></div>
+        <article id="back-face" class="identity-face back-face" aria-label="Verso" aria-hidden="true" inert>
+          <svg class="document" viewBox="0 0 360 640" role="img" aria-labelledby="back-title">
+            <title id="back-title" data-field="cardTitle">Carte d’identité</title>
+            <use href="#vertical-paper"/>
+            <use href="#leaves" transform="translate(105 22) scale(.71)"/>
+            <use href="#doc-title" x="31" y="32"/>
+            <image href="./avatar.jpeg" x="32" y="84" width="109" height="143" preserveAspectRatio="xMidYMid slice"/>
+            <use href="#name-fields" transform="translate(151 128) scale(.56)"/>
+            <use href="#demo-notice" y="590"/>
+          </svg>
+          <div class="qr-panel">
+            <div class="qr-description" id="qr-description">
+              <svg class="info-square" viewBox="0 0 18 18" aria-hidden="true">
+                <rect x="1" y="1" width="16" height="16" rx="1" fill="#356adb"/>
+                <path d="M9 8v5M9 5v.2" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+              </svg>
+              <div>
+                <h2>Voyage en train et retrait de colis</h2>
+                <p>Découvrez un exemple de QR code pour le train ou le retrait d’un colis en bureau de poste.</p>
+              </div>
+            </div>
+            <figure id="qr-example" hidden>
+              <img src="./qr-code.jpg" width="300" height="300" draggable="false" alt="QR code">
+            </figure>
+            <button type="button" class="qr-button" data-action="qr" aria-expanded="false" aria-controls="qr-example">Afficher le QR code</button>
           </div>
-          <div class="verification-placeholder">
-            <img id="card-qr" class="configured-qr" src="./qr-code.jpg" alt="QR Code">
-          </div>
-          <dl class="identity-fields back-fields">
-            <div><dt>Date de naissance</dt><dd>18 avril 2008</dd></div>
-            <div><dt>Numéro du document</dt><dd>843500</dd></div>
-            <div><dt>Date d'expiration</dt><dd>17.04.2033</dd></div>
-          </dl>
         </article>
       </div>
     </div>
 
-    <div class="card-pagination"><div id="card-dots" class="card-dots" role="group" aria-label="Face de la carte"><button type="button" data-side="front" class="is-active" aria-label="Afficher le recto" aria-pressed="true"></button><button type="button" data-side="back" aria-label="Afficher le verso" aria-pressed="false"></button></div><span id="side-label">Recto</span></div>
     <nav class="card-actions" aria-label="Actions de la carte">
-      <button type="button" class="round-button" data-action="details" aria-label="Informations sur la carte"><svg class="icon" aria-hidden="true"><use href="#i-info"/></svg></button>
-      <button type="button" class="round-button primary-round" data-action="actions" aria-label="Actions disponibles"><svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg></button>
-      <button type="button" class="round-button" data-action="flip" aria-label="Afficher le verso de la carte"><svg class="icon" aria-hidden="true"><use href="#i-flip"/></svg></button>
+      <button type="button" class="round-button" data-action="details" aria-label="Voir vos données">
+        <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+      </button>
+      <button type="button" class="round-button primary-round" data-action="actions" aria-label="Actions disponibles" aria-haspopup="dialog">
+        <svg class="icon" aria-hidden="true"><use href="#i-menu"/></svg>
+      </button>
+      <button type="button" class="round-button" data-action="flip" aria-label="Afficher le verso avec le QR code">
+        <svg class="icon" aria-hidden="true"><use href="#i-qr"/></svg>
+      </button>
     </nav>
-    <p class="swipe-hint">Faites glisser la carte pour la retourner</p>
+    <span id="side-label" class="sr-only" role="status"></span>
+  </section>
+
+  <section class="details-view" id="details-view" aria-labelledby="details-title" hidden>
+    <header class="topbar">
+      <button type="button" class="icon-button" data-action="back" aria-label="Retour">
+        <svg class="icon" aria-hidden="true"><use href="#i-arrow-left"/></svg>
+      </button>
+    </header>
+    <div class="details-content">
+      <h1 id="details-title" tabindex="-1">Voir vos données</h1>
+      <p>Visualiser les données de votre carte</p>
+      <svg class="document mini-card" viewBox="0 0 360 226" role="img" aria-label="Aperçu de la carte">
+        <use href="#horizontal-card"/>
+      </svg>
+      <dl class="details-list">
+        <div><dt>Nom</dt><dd data-field="displayName"></dd></div>
+        <div><dt>Prénoms</dt><dd data-field="givenNames"></dd></div>
+        <div><dt>Sexe</dt><dd data-field="sex"></dd></div>
+        <div><dt>Date de naissance</dt><dd data-field="birthDate"></dd></div>
+        <div><dt>Lieu de naissance</dt><dd data-field="birthplace"></dd></div>
+        <div><dt>Nationalité</dt><dd data-field="nationality"></dd></div>
+        <div><dt>Numéro de document</dt><dd data-field="reference"></dd></div>
+        <div><dt>Date d’expiration</dt><dd data-field="expiryDate"></dd></div>
+      </dl>
+    </div>
   </section>
 
   <section id="home-view" class="home-view" aria-label="Accueil" hidden>
     <header class="home-header">
-      <div class="brand"><span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span><div><span>France Identité</span></div></div>
+      <div class="brand">
+        <svg viewBox="0 0 51 35" aria-hidden="true"><use href="#tricolor"/></svg>
+        Identité
+      </div>
       <div class="header-tools">
         <button type="button" class="icon-button" data-action="history" aria-label="Mes justificatifs"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg></button>
         <button type="button" class="icon-button" data-action="notifications" aria-label="Notifications"><svg class="icon" aria-hidden="true"><use href="#i-bell"/></svg></button>
@@ -103,31 +238,29 @@
       </div>
     </header>
     <div class="home-content">
-      <h1>Identité numérique</h1>
-      <button type="button" class="mini-card" data-action="present" aria-label="Présenter la carte d'identité de Kylian Pons">
-        <span class="mini-card-heading">CARTE NATIONALE D'IDENTITÉ</span>
-        <span class="mini-card-body"><img src="./avatar.jpeg" width="98" height="115" alt=""><span class="mini-card-fields"><span class="mini-field-label">NOM / Surname</span><strong>PONS</strong><span class="mini-field-label">Prénoms / Given names</span><span>Kylian</span><span class="mini-card-date"><span><span class="mini-field-label">Date de naissance</span><span>18.04.2008</span></span><span><span class="mini-field-label">Numéro</span><span>843500</span></span></span></span></span>
+      <h1 tabindex="-1">Identité numérique</h1>
+      <button type="button" class="mini-button" data-action="present" aria-label="Présenter ma carte d’identité">
+        <svg class="document mini-card" viewBox="0 0 360 226" aria-hidden="true"><use href="#horizontal-card"/></svg>
       </button>
-      <button type="button" class="present-link" data-action="present"><span>Présenter ma carte</span><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg></button>
+      <button type="button" class="present-link" data-action="present">
+        Présenter ma carte <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+      </button>
 
-      <section class="wallet-section" aria-labelledby="wallet-title">
-        <div class="section-heading"><h2 id="wallet-title">Cartes numériques</h2><div class="wallet-tools"><button type="button" class="icon-button" data-action="reorder" aria-label="Réorganiser mes cartes"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-down"/></svg></button><button type="button" class="icon-button" data-action="refresh" aria-label="Actualiser les cartes"><svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg></button><button type="button" class="icon-button" data-action="add" aria-label="Ajouter une carte"><svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></button></div></div>
-        <div class="wallet-stack">
-          <button type="button" class="wallet-card driving-card" data-action="driving"><span class="wallet-document-heading"><svg class="icon" aria-hidden="true"><use href="#i-car"/></svg><span>Permis de conduire</span></span><span class="wallet-example-name">Kylian PONS</span></button>
-          <button type="button" class="wallet-card registration-card" data-action="registration"><span class="wallet-document-heading"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg><span>Certificat d’immatriculation</span></span><span class="dummy-plate">AB-123-CD</span><span class="wallet-muted">Véhicule</span></button>
-        </div>
-      </section>
-      <button type="button" class="scan-button" data-action="scan" aria-label="Scanner un QR code"><svg class="icon" aria-hidden="true"><use href="#i-qr"/></svg></button>
+      <button type="button" class="scan-button" data-action="scan" aria-label="Scanner un QR code">
+        <svg class="icon" aria-hidden="true"><use href="#i-qr"/></svg>
+      </button>
     </div>
   </section>
 </main>
 
 <dialog id="sheet-dialog" class="sheet-dialog" aria-labelledby="sheet-title">
   <div class="sheet-handle" aria-hidden="true"></div>
-  <header class="sheet-header"><h2 id="sheet-title">Informations</h2><button type="button" class="icon-button sheet-close" data-action="close-sheet" aria-label="Fermer"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></header>
+  <header class="sheet-header">
+    <h2 id="sheet-title" tabindex="-1">Informations</h2>
+    <button type="button" class="icon-button sheet-close" data-action="close-sheet" aria-label="Fermer"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </header>
   <div id="sheet-content" class="sheet-content"></div>
 </dialog>
-<div id="toast" class="toast" role="status" aria-live="polite"></div>
-<noscript><div class="noscript-notice">Activez JavaScript pour retourner la carte et utiliser l'application.</div></noscript>
+<noscript><div class="noscript-notice">Activez JavaScript pour afficher les données et utiliser les commandes.</div></noscript>
 </body>
 </html>
