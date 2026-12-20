@@ -6,8 +6,8 @@ const CACHE = PREFIX + "v6";
 const ASSETS = [
   "./", "./index.html", "./styles.css", "./app.js", "./manifest.webmanifest",
   "./avatar.jpeg", "./qr-code.jpg", "./icon.svg", "./icon-192.png", "./icon-512.png",
-  "./fonts/DMSans_400Regular.ttf", "./fonts/DMSans_400Regular_Italic.ttf",
-  "./fonts/DMSans_700Bold.ttf"
+  "./DMSans_400Regular.ttf", "./DMSans_400Regular_Italic.ttf",
+  "./DMSans_700Bold.ttf"
 ].map((path) => new URL(path, self.location.href).href);
 
 self.addEventListener("install", (event) => {
