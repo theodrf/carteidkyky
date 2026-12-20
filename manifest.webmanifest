@@ -1,6 +1,6 @@
 {
-  "name": "France Identité",
-  "short_name": "France Identité",
+  "name": "Identité numérique",
+  "short_name": "Identité",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#ffffff",
@@ -16,5 +16,7 @@
       "sizes": "512x512",
       "type": "image/png"
     }
-  ]
+  ],
+  "lang": "fr",
+  "description": "FR ID"
 }
