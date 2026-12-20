@@ -1,22 +1,56 @@
-(async () => {
+(() => {
   "use strict";
 
-  // Données de l'identité directement intégrées
+  // Profil de démonstration partagé par la carte, l’accueil et la page des données.
   const identity = {
+    surname: "Pons",
     givenNames: "Kylian",
-    surname: "PONS",
-    birthDate: "18 avril 2008",
-    reference: "843500"
+    sex: "M",
+    birthDate: "18/11/2008",
+    birthplace: "AUBAGNE",
+    nationality: "FRA",
+    reference: "843500",
+    expiryDate: "17/04/2033"
   };
-  const fullName = `${identity.givenNames} ${identity.surname}`;
+
+  const fullName = `${identity.givenNames} ${identity.surname.toLocaleUpperCase("fr")}`;
+  const values = {
+    ...identity,
+    surname: identity.surname.toLocaleUpperCase("fr"),
+    displayName: identity.surname,
+    cardTitle: `Carte de ${fullName}`
+  };
+
+  // Les deux faces et la vignette partagent les mêmes éléments SVG.
+  document.querySelectorAll("[data-field]").forEach((field) => {
+    const key = field.dataset.field;
+    let value = values[key];
+    if (field.tagName === "DD" && !value) {
+      value = key === "nationality" ? "Non renseignée" : "Non renseigné";
+      field.classList.add("missing");
+    } else if (field.ownerSVGElement && (key === "birthDate" || key === "expiryDate")) {
+      value = value.replaceAll("/", " ");
+    }
+    field.textContent = value || "—";
+  });
 
   const escapeHTML = (value) => String(value ?? "").replace(/[&<>"']/g, (character) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
   })[character]);
 
   const byId = (id) => document.getElementById(id);
-  const cardView = byId("card-view");
-  const homeView = byId("home-view");
+  const views = {
+    card: byId("card-view"),
+    home: byId("home-view"),
+    details: byId("details-view")
+  };
+  const pageTitles = {
+    home: "Accueil",
+    card: "Identité numérique",
+    details: "Voir vos données"
+  };
+  const flipButton = document.querySelector('[data-action="flip"]');
+  const qrButton = document.querySelector('[data-action="qr"]');
   const flipper = byId("card-flipper");
   const frontFace = byId("front-face");
   const backFace = byId("back-face");
@@ -24,28 +58,27 @@
   const sheet = byId("sheet-dialog");
   const sheetTitle = byId("sheet-title");
   const sheetContent = byId("sheet-content");
-  const toast = byId("toast");
 
+  let currentView = "card";
+  let detailsOrigin = "card";
+  let detailsTrigger = null;
   let currentSide = "front";
   let sheetOpener = null;
-  let toastTimer;
   let pointerStart = null;
-  let installPrompt = null;
 
   const icon = (name) => `<svg class="icon" aria-hidden="true"><use href="#i-${name}"></use></svg>`;
 
-  const row = (action, symbol, title, subtitle = "") =>
-      `<button class="sheet-row" type="button" data-action="${action}"><span class="sheet-icon">${icon(symbol)}</span><span class="sheet-row-text"><span class="sheet-row-title">${escapeHTML(title)}</span>${subtitle ? `<span class="sheet-row-subtitle">${escapeHTML(subtitle)}</span>` : ""}</span><span class="sheet-chevron">${icon("chevron-right")}</span></button>`;
+  const row = (action, symbol, title, subtitle = "") => `
+    <button class="sheet-row" type="button" data-action="${action}">
+      <span class="sheet-icon">${icon(symbol)}</span>
+      <span class="sheet-row-text">
+        <span class="sheet-row-title">${escapeHTML(title)}</span>
+        ${subtitle ? `<span class="sheet-row-subtitle">${escapeHTML(subtitle)}</span>` : ""}
+      </span>
+      <span class="sheet-chevron">${icon("chevron-right")}</span>
+    </button>`;
 
   const done = (label = "Fermer") => `<button class="sheet-primary" type="button" data-action="close-sheet">${escapeHTML(label)}</button>`;
-
-  function announce(message) {
-    if (!toast) return;
-    clearTimeout(toastTimer);
-    toast.textContent = message;
-    toast.classList.add("is-visible");
-    toastTimer = window.setTimeout(() => toast.classList.remove("is-visible"), 3500);
-  }
 
   function isVisible(element) {
     return element instanceof HTMLElement && element.isConnected && !element.closest("[hidden], [inert]") && element.getClientRects().length > 0;
@@ -72,135 +105,113 @@
 
   function simulated(title, copy, symbol = "info") {
     showSheet(title,
-        `<div class="sheet-copy"><span class="sheet-icon">${icon(symbol)}</span><h3>Fonctionnalité non configurée</h3><p>${escapeHTML(copy)}</p></div>` + done());
+        ``)
+  }
+
+  function toggleQR(visible) {
+    byId("qr-description").hidden = visible;
+    byId("qr-example").hidden = !visible;
+    qrButton.setAttribute("aria-expanded", String(visible));
+    qrButton.textContent = visible ? "Masquer le QR code" : "Afficher le QR code";
   }
 
   function showView(name) {
     closeSheet();
-    const showCard = name === "card";
-    if (cardView) {
-      cardView.hidden = !showCard;
-      cardView.setAttribute("aria-hidden", String(!showCard));
-    }
-    if (homeView) {
-      homeView.hidden = showCard;
-      homeView.setAttribute("aria-hidden", String(showCard));
-    }
-    document.title = showCard ? "Carte d'identité" : "France Identité";
-    const view = showCard ? cardView : homeView;
-    const heading = view?.querySelector("h1, h2");
-    if (heading) {
-      heading.tabIndex = -1;
-      heading.focus({ preventScroll: true });
-    }
-    view?.scrollTo?.({ top: 0, behavior: "instant" });
-    window.scrollTo({ top: 0, behavior: "instant" });
+    toggleQR(false);
+    pointerStart = null;
+    const returning = currentView === "details" && name === detailsOrigin;
+    currentView = name;
+    for (const [id, view] of Object.entries(views)) view.hidden = id !== name;
+    document.title = `${pageTitles[name]}`;
+    window.scrollTo(0, 0);
+    const focusTarget = returning && isVisible(detailsTrigger)
+      ? detailsTrigger
+      : views[name].querySelector("h1");
+    focusTarget.focus({ preventScroll: true });
   }
 
-  function setSide(side, speak = true) {
-    currentSide = side === "back" ? "back" : "front";
-    const back = currentSide === "back";
-    flipper?.classList.toggle("is-flipped", back);
-    if (frontFace) {
-      frontFace.setAttribute("aria-hidden", String(back));
-      frontFace.inert = back;
-    }
-    if (backFace) {
-      backFace.setAttribute("aria-hidden", String(!back));
-      backFace.inert = !back;
-    }
-    if (byId("side-label")) byId("side-label").textContent = back ? "Verso" : "Recto";
-    document.querySelectorAll("[data-side]").forEach((button) => {
-      const selected = button.dataset.side === currentSide;
-      button.classList.toggle("is-active", selected);
-      button.setAttribute("aria-pressed", String(selected));
-    });
-    document.querySelectorAll('[data-action="flip"]').forEach((button) => {
-      button.setAttribute("aria-label", back ? "Afficher le recto de la carte" : "Afficher le verso de la carte");
-    });
-    if (speak) announce(`${back ? "Verso" : "Recto"} de la carte`);
-  }
-
-  function installationHelp() {
-    textSheet("Installer l'application", "download", "<p>Ajoutez cette application sur votre écran d'accueil pour y accéder facilement depuis votre téléphone.</p>");
-  }
-
-  async function installDemo() {
-    if (window.matchMedia("(display-mode: standalone)").matches) {
-      textSheet("Déjà installé", "check", "<p>L'application est déjà installée sur votre appareil.</p>");
-      return;
-    }
-    if (!installPrompt) {
-      installationHelp();
-      return;
-    }
-    const prompt = installPrompt;
-    installPrompt = null;
-    try {
-      await prompt.prompt();
-      const choice = await prompt.userChoice;
-      if (choice.outcome === "accepted") {
-        closeSheet();
-        announce("Installation en cours...");
-      } else {
-        installationHelp();
+  function showMainView(name) {
+    // Réutiliser l’entrée courante évite de rouvrir une ancienne vue au rechargement.
+    if (history.state?.view) {
+      try {
+        history.replaceState({ view: name }, "");
+      } catch {
+        // La navigation interne reste disponible sans accès à l’historique.
       }
-    } catch {
-      installationHelp();
     }
+    showView(name);
+  }
+
+  // La page de données a sa propre entrée pour le geste Retour du téléphone.
+  function openDetails() {
+    detailsOrigin = currentView;
+    detailsTrigger = sheet.open ? sheetOpener : document.activeElement;
+    try {
+      history.replaceState({ view: detailsOrigin }, "");
+      history.pushState({ view: "details", from: detailsOrigin }, "");
+    } catch {
+      // Certains aperçus locaux désactivent l’historique.
+    }
+    showView("details");
+  }
+
+  function leaveDetails() {
+    if (history.state?.view === "details" && history.length > 1) history.back();
+    else showView(detailsOrigin);
+  }
+
+  window.addEventListener("popstate", (event) => {
+    const state = event.state;
+    if (state?.view === "details") detailsOrigin = state.from;
+    showView(Object.hasOwn(views, state?.view) ? state.view : "card");
+  });
+
+  function setSide(side) {
+    const back = side === "back";
+    currentSide = back ? "back" : "front";
+    if (backFace.contains(document.activeElement)) cardStage.focus({ preventScroll: true });
+    toggleQR(false);
+    frontFace.inert = back;
+    backFace.inert = !back;
+    frontFace.setAttribute("aria-hidden", String(back));
+    backFace.setAttribute("aria-hidden", String(!back));
+    flipper.classList.toggle("is-flipped", back);
+    flipButton.querySelector("use").setAttribute("href", back ? "#i-portrait" : "#i-qr");
+    flipButton.setAttribute("aria-label", back ? "Afficher le recto" : "Afficher le verso avec le QR code");
+    byId("side-label").textContent = back ? "Verso de la carte" : "Recto de la carte";
   }
 
   const actions = {
-    home: () => showView("home"),
-    present: () => showView("card"),
+    home: () => showMainView("home"),
+    present: () => {
+      setSide("front");
+      showMainView("card");
+    },
+    back: leaveDetails,
+    qr: () => toggleQR(byId("qr-example").hidden),
     flip: () => setSide(currentSide === "front" ? "back" : "front"),
     "close-sheet": closeSheet,
-    details: () => {
-      const fields = [
-        ["Nom", identity.surname],
-        ["Prénoms", identity.givenNames],
-        ["Date de naissance", identity.birthDate],
-        ["Numéro du document", identity.reference],
-        ["Nature", "Document officiel"]
-      ];
-      showSheet("Informations",
-          `<div class="sheet-copy">${fields.map(([label, value]) => `<p><strong>${escapeHTML(label)}</strong><br>${escapeHTML(value)}</p>`).join("")}</div>` + done());
-    },
+    details: openDetails,
     actions: () => showSheet("Actions",
+        row("details", "info", "Voir vos données") +
         row("proof", "shield", "Partager ses données", "Générer un justificatif") +
         row("certificate", "file", "Attestation", "Générer une attestation") + done()),
     more: () => showSheet("Options",
-        row("details", "info", "Informations sur la carte") +
-        row("home", "home", "Retour à l'accueil") +
-        row("install", "download", "Installer l'application") + done()),
+        row("details", "info", "Voir vos données") +
+        row("home", "home", "Retour à l’accueil") + done()),
     proof: () => simulated("Justificatif", "La génération de justificatif n'est pas disponible.", "shield"),
     certificate: () => simulated("Attestation", "La génération d'attestation n'est pas disponible.", "file"),
-    share: () => simulated("Partager", "Le partage de document n'est pas disponible.", "share"),
     settings: () => showSheet("Paramètres",
         row("details", "user", "Identité", fullName) +
-        row("install", "download", "Installer l'application", "Ajouter à l'écran d'accueil") +
-        row("about", "info", "À propos", "Version 1.0") + done()),
-    about: () => textSheet("À propos", "info", "<p>Application France Identité.</p>"),
+        row("about", "info", "À propos", "Version 2.1") + done()),
+    about: () => textSheet("À propos", "info", "<p>Maquette indépendante de France Identité. La carte et le QR code sont des exemples sans valeur officielle.</p>"),
     history: () => textSheet("Mes justificatifs", "file", "<p>Aucun justificatif n'a été généré pour le moment.</p>"),
     notifications: () => textSheet("Notifications", "bell", "<p>Vous n'avez aucune notification.</p>"),
-    refresh: () => announce("Cartes actualisées avec succès."),
-    scan: () => simulated("Scanner", "Le lecteur de QR code n'est pas activé.", "qr"),
-    add: () => showSheet("Ajouter un document",
-        row("driving", "car", "Permis de conduire", "Importer ce document") +
-        row("registration", "file", "Certificat d'immatriculation", "Importer ce document") + done()),
-    reorder: () => simulated("Réorganiser", "La réorganisation des cartes n'est pas disponible.", "arrow-up-down"),
-    driving: () => simulated("Permis de conduire", "La consultation du permis de conduire n'est pas disponible.", "car"),
-    registration: () => simulated("Immatriculation", "La consultation de l'immatriculation n'est pas disponible.", "file"),
-    install: installDemo,
+    scan: () => simulated("Scanner", "Le lecteur de QR code n'est pas activé.", "qr")
   };
 
   document.addEventListener("click", (event) => {
     const target = event.target instanceof Element ? event.target : null;
-    const sideButton = target?.closest("[data-side]");
-    if (sideButton) {
-      setSide(sideButton.dataset.side);
-      return;
-    }
     const button = target?.closest("[data-action]");
     if (button && !button.disabled && actions[button.dataset.action]) {
       actions[button.dataset.action]();
@@ -208,7 +219,7 @@
   });
 
   cardStage?.addEventListener("pointerdown", (event) => {
-    if (!event.isPrimary || (event.pointerType === "mouse" && event.button !== 0)) return;
+    if (!event.isPrimary || event.button !== 0 || event.target.closest("button")) return;
     pointerStart = { x: event.clientX, y: event.clientY, id: event.pointerId };
   });
   window.addEventListener("pointerup", (event) => {
@@ -216,7 +227,7 @@
     const dx = event.clientX - pointerStart.x;
     const dy = event.clientY - pointerStart.y;
     pointerStart = null;
-    if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+    if (currentView === "card" && Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
       setSide(currentSide === "front" ? "back" : "front");
     }
   });
@@ -225,6 +236,15 @@
     if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
       event.preventDefault();
       setSide(event.key === "ArrowRight" ? "back" : "front");
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || sheet.open) return;
+    if (currentView === "details") leaveDetails();
+    else if (currentView === "card" && currentSide === "back") {
+      if (byId("qr-example").hidden) setSide("front");
+      else toggleQR(false);
     }
   });
 
@@ -238,17 +258,17 @@
     sheetOpener = null;
   });
 
-  window.addEventListener("beforeinstallprompt", (event) => {
-    event.preventDefault();
-    installPrompt = event;
-  });
-  window.addEventListener("appinstalled", () => {
-    installPrompt = null;
-    announce("Application installée avec succès.");
-  });
+  // L’application ne propose plus d’installation sur l’écran d’accueil.
+  window.addEventListener("beforeinstallprompt", (event) => event.preventDefault());
 
-  setSide("front", false);
-  if ("serviceWorker" in navigator && window.isSecureContext) {
+  setSide("front");
+  if (history.state?.view === "details") {
+    detailsOrigin = history.state.from;
+    showView("details");
+  } else if (history.state?.view === "home") {
+    showView("home");
+  }
+  if ("serviceWorker" in navigator && window.isSecureContext && location.protocol !== "file:") {
     const registerWorker = () => {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     };
